@@ -18,7 +18,9 @@ in the zone (presence.py) — unless the overlay says "presence": false.
 
 Turning the entity ON (from off / standby, after it has been off at least the debounce) ends the
 zone's hand changes made BEFORE that: lights switched on to walk in are not a wish to watch
-in full light. Hand changes made while it is on still win (folding laundry during the show).
+in full light. So does pressing PLAY again (from paused / idle): lights turned up during a pause
+to find something are not a wish to watch the rest that way (2026-12-01). Hand changes made
+while it plays still win, until the next play (folding laundry during the show).
 
 Precedence: a zone hold beats the overlay (Runtime.apply sends nothing to a held zone); the
 overlay beats the zone's behaviour while it holds (the behaviour is stopped, as for a hold);
@@ -80,6 +82,7 @@ class Overlay:
         self._off_since = None                           # when it last went off / standby
         self._turned_on = None                           # when it was turned on, until acted on
         self._watch_end = None                           # when it was last being watched
+        self._resumed = None                             # when play was pressed again, until acted on
         self._pending: CALLBACK_TYPE | None = None
         self._unsub: CALLBACK_TYPE | None = None
 
@@ -167,6 +170,7 @@ class Overlay:
             self._turned_on = now                        # first seen in a long while (no "off" to go by)
         if old in MEDIA_WATCHING and new not in MEDIA_WATCHING:
             self._watch_end = now
+        self._resumed = now if new == "playing" and old in MEDIA_WATCHING else None   # paused / idle → playing
         self._cancel()
         if new in UNAVAILABLE:
             self._last_unavailable = now
@@ -203,6 +207,10 @@ class Overlay:
         if self._turned_on is not None:
             self.rt.keeper.release_before(self.zone_id, self._turned_on, f"{name} turned on")
             self._turned_on = None
+        if self._resumed is not None:
+            if state == "playing":
+                self.rt.keeper.release_before(self.zone_id, self._resumed, f"{name} playing again")
+            self._resumed = None
         if self.holding:
             # the zone's Overlaid behaviour sets the targets as it (re)starts
             self._quiet = from_unavailable

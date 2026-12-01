@@ -1707,6 +1707,24 @@ async def test_tv_new_state_inside_the_cooldown_is_taken_after_it(hass, kitchen,
     assert _sink_calls(lights)[-1] == ("on", 20, 3)
 
 
+async def test_tv_play_again_ends_hand_changes_made_in_the_pause(hass, kitchen, lights, freezer) -> None:
+    """Paused, the lamp goes up by hand to find something; play again and the TV has the lights back."""
+    await _overlay_setup(hass)
+    hass.states.async_set(OCC, "on")
+    await _tv(hass, freezer, "playing")
+    await _tv(hass, freezer, "paused")
+    hass.states.async_set(SINK, "on", {"brightness": 255}, context=Context(user_id="u"))
+    await hass.async_block_till_done()
+    assert SINK in _rt(hass).keeper.overridden("kitchen")
+    await _tv(hass, freezer, "playing")
+    assert SINK not in _rt(hass).keeper.overridden("kitchen")
+    assert _sink_calls(lights)[-1] == ("on", 5, 3)
+    hass.states.async_set(SINK, "on", {"brightness": 200}, context=Context(user_id="u"))   # by hand while it plays
+    await hass.async_block_till_done()
+    await _tv(hass, freezer, "paused")
+    assert SINK in _rt(hass).keeper.overridden("kitchen")      # a pause does not take it back
+
+
 # ── editor backend (websocket) ──────────────────────────────────────────────
 
 async def _ws(hass, hass_ws_client, **msg):

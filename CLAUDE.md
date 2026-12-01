@@ -849,6 +849,13 @@ hue/sat, effect, delay; device-setting rows for numbers/selects/switches), 4 add
   drop-out sets its targets (the same state back stays quiet); (3) a new state seen inside the
   60 s cool-down is looked at again when it ends, not dropped. Other apps (Netflix, YouTube)
   report only through Cast: still blind while Cast is down.
+- **0.48.8 (overlay):** pressing play again (paused / idle → playing) ends the room's hand changes
+  made before it (`_resumed`, logged "<TV> playing again: hand changes from before end"). User,
+  2026-12-01: lights turned up in a pause to find something must not stay held until the room is
+  empty. Hand changes made while it plays still hold until the next play; a pause alone, a
+  drop-out or buffering takes nothing back. Same day the Family Room add-on got the replacement
+  streamer's Plex player (`media_player.plex_plex_for_android_tv_family_room_tv`, table v32): it
+  had only the Cast player since the streamer swap of 2026-11-18, so nothing tracked.
 - Decided 2026-11-12: room timing stays **per mode** (cells may override); simple light-only
   mode-begins add-ons **migrate into the Mode starts column**; **`static` is dropped** (migrates to a
   Mode-starts-only preset); 0.46.1 ships **with phase 2** (one restart). Still open: add-ons using
