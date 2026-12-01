@@ -1670,6 +1670,43 @@ async def test_tv_off_blip_is_not_a_turn_on(hass, kitchen, lights, freezer) -> N
     assert SINK in _rt(hass).keeper.overridden("kitchen")
 
 
+async def test_tv_seen_only_through_an_app_still_turns_on(hass, kitchen, lights, freezer) -> None:
+    """The TV's own player has dropped out for good (2026-11-16): the lamps go on by hand, then the
+    app's player goes from unavailable straight to playing. That is a turn-on, and its level is set."""
+    await _overlay_setup(hass)
+    hass.states.async_set(OCC, "on")
+    await _tv(hass, freezer, "unavailable", wait=120)          # dropped out long ago
+    hass.states.async_set(SINK, "on", {"brightness": 255}, context=Context(user_id="u"))
+    await hass.async_block_till_done()
+    assert SINK in _rt(hass).keeper.overridden("kitchen")
+    await _tv(hass, freezer, "playing")
+    assert SINK not in _rt(hass).keeper.overridden("kitchen")
+    assert _sink_calls(lights)[-1] == ("on", 5, 3)
+
+
+async def test_tv_dropout_mid_show_is_not_a_turn_on(hass, kitchen, lights, freezer) -> None:
+    await _overlay_setup(hass)
+    hass.states.async_set(OCC, "on")
+    await _tv(hass, freezer, "playing")
+    hass.states.async_set(SINK, "on", {"brightness": 255}, context=Context(user_id="u"))   # by hand, during the show
+    await hass.async_block_till_done()
+    lights["on"].clear()
+    await _tv(hass, freezer, "unavailable", wait=300)          # five minutes gone
+    await _tv(hass, freezer, "playing")
+    assert SINK in _rt(hass).keeper.overridden("kitchen")
+    assert lights["on"] == []
+
+
+async def test_tv_new_state_inside_the_cooldown_is_taken_after_it(hass, kitchen, lights, freezer) -> None:
+    await _overlay_setup(hass)
+    await _tv(hass, freezer, "playing")
+    await _tv(hass, freezer, "unavailable", wait=2)
+    await _tv(hass, freezer, "paused")                         # back, paused: inside the cool-down
+    assert _sink_calls(lights)[-1] == ("on", 5, 3)
+    await _tick(hass, freezer, seconds=60)
+    assert _sink_calls(lights)[-1] == ("on", 20, 3)
+
+
 # ── editor backend (websocket) ──────────────────────────────────────────────
 
 async def _ws(hass, hass_ws_client, **msg):

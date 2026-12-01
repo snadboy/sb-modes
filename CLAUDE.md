@@ -841,6 +841,14 @@ hue/sat, effect, delay; device-setting rows for numbers/selects/switches), 4 add
   room" lists every light in the room's areas plus its added ones, **managed or not** (an add-on may
   set an unmanaged lamp); second "Add a light from another room, or a device setting" excludes those.
   Both leave out lights the step already sets. Room rules are unchanged (managed lights only).
+- **0.48.7 (overlay):** TV lighting survives the TV's own player being gone. Since 2026-11-10 the
+  Family Room streamer's Cast service is up ~40 s every 30 min (`media_player.family_room_tv`
+  unavailable ~23 h/day; a power cycle held 30 min), so only the Plex player reports, going
+  unavailable → playing. Now: (1) watching after `TURN_ON_GAP` (15 min) unwatched is a turn-on even
+  with no "off" before it, so wall-switch hand changes end; (2) a new watching state out of a
+  drop-out sets its targets (the same state back stays quiet); (3) a new state seen inside the
+  60 s cool-down is looked at again when it ends, not dropped. Other apps (Netflix, YouTube)
+  report only through Cast: still blind while Cast is down.
 - Decided 2026-11-12: room timing stays **per mode** (cells may override); simple light-only
   mode-begins add-ons **migrate into the Mode starts column**; **`static` is dropped** (migrates to a
   Mode-starts-only preset); 0.46.1 ships **with phase 2** (one restart). Still open: add-ons using

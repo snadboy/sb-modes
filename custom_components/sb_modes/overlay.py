@@ -44,6 +44,10 @@ OFF_STATES = ("off", "standby")
 # With several players (the TV's own and an app's, e.g. Plex on the streamer), the overlay follows
 # the most active one: a TV whose own player says "off" while Plex plays is playing (2026-10-24).
 PRIORITY = ("playing", "paused", "buffering", "idle", "on", "standby", "off")
+# A TV whose own player has dropped out (2026-11: the streamer's Cast service, for days) is only
+# seen through an app's player, which goes from "unavailable" straight to "playing". Not watched
+# for this long, that is the TV being turned on; sooner, it is a drop-out mid-show.
+TURN_ON_GAP = 15 * 60
 
 
 def combined(states: list[str | None]) -> str:
@@ -75,6 +79,7 @@ class Overlay:
         self._quiet = False                              # set while restarting from 'unavailable'
         self._off_since = None                           # when it last went off / standby
         self._turned_on = None                           # when it was turned on, until acted on
+        self._watch_end = None                           # when it was last being watched
         self._pending: CALLBACK_TYPE | None = None
         self._unsub: CALLBACK_TYPE | None = None
 
@@ -157,6 +162,11 @@ class Overlay:
         elif new in MEDIA_WATCHING and old in OFF_STATES and self._off_since is not None \
                 and (now - self._off_since).total_seconds() >= self.debounce:
             self._turned_on = now                        # a real turn-on, not a one-second "off" blip
+        elif new in MEDIA_WATCHING and old not in MEDIA_WATCHING \
+                and (self._watch_end is None or (now - self._watch_end).total_seconds() >= TURN_ON_GAP):
+            self._turned_on = now                        # first seen in a long while (no "off" to go by)
+        if old in MEDIA_WATCHING and new not in MEDIA_WATCHING:
+            self._watch_end = now
         self._cancel()
         if new in UNAVAILABLE:
             self._last_unavailable = now
@@ -172,12 +182,19 @@ class Overlay:
             return                                       # it did not last the debounce
         name = self._label()
         cfg = self.states.get(state)
-        if self._last_unavailable and (dt_util.utcnow() - self._last_unavailable).total_seconds() < self.cooldown:
+        since = (dt_util.utcnow() - self._last_unavailable).total_seconds() if self._last_unavailable else None
+        if since is not None and since < self.cooldown:
             if cfg is not None:                          # still in the cool-down after a drop-out
                 self.rt.log("skipped", self.zone_id, f"{name} {state} — ignored: under {self.cooldown:g} s since it dropped out")
+                if state != self.state:                  # something new: look again once the cool-down is over
+                    self._pending = async_call_later(self.rt.hass, self.cooldown - since + 1, HassJob(
+                        partial(self._settled, state, from_unavailable), cancel_on_shutdown=True))
             return
         if cfg is None:
             return
+        # back from a drop-out in the state it left in, the lights already are right; a new
+        # watching state (it was off, now it plays) is news even with nothing reported in between
+        from_unavailable = from_unavailable and not (state in MEDIA_WATCHING and state != self.state)
         self.state = state
         if not self.active:
             return                                       # outside its When: noted, nothing done
