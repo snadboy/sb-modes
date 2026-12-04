@@ -870,7 +870,7 @@ hue/sat, effect, delay; device-setting rows for numbers/selects/switches), 4 add
 ## The Office left SB Modes (table version 38, 2026-12-04)
 
 The Office is run by SB Steward (private prototype, `~/projects/git/sb-steward`) since
-2026-12-04 ~18:40 CST. Table version 38 = version 37 without the Office zone (its room rule and
+2026-12-04 16:10 CST. Table version 38 = version 37 without the Office zone (its room rule and
 its add-ons: Side Window lamp auto-off, Lived-in evening, Lived-in replay, both hold buttons),
 saved with the action `sb_modes.save_config`; no code change, no restart. The Dining Room's
 "Away mode on" add-on still switches the Office lights off with the rest of the house. Do not
