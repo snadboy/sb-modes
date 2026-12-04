@@ -12,7 +12,10 @@ lights that are off come on, for FLASH_SECONDS, then back.
 
 Matter buttons replay queued presses when they reconnect, stamped as live (see the history in
 the old Good Morning BILRESA automation), so:
-- changes to or from unavailable/unknown are ignored (a restore is not a press);
+- changes to or from unavailable are ignored (a restore is not a press);
+- every Matter button is "unknown" after a restart, so its first press arrives as a change from
+  "unknown". It counts once the button has been "unknown" for FIRST_PRESS_QUIET_SECONDS; sooner
+  than that it is taken for a queued press replayed, and logged as ignored;
 - a press is acted on SETTLE_SECONDS later, and a newer press replaces it, so a burst collapses
   to its last event.
 """
@@ -34,6 +37,7 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 SETTLE_SECONDS = 2
+FIRST_PRESS_QUIET_SECONDS = 120
 FLASH_SECONDS = 0.7
 
 
@@ -69,10 +73,14 @@ class Buttons:
     @callback
     def _pressed(self, event: Event[EventStateChangedData]) -> None:
         old, new = event.data["old_state"], event.data["new_state"]
-        if new is None or old is None or new.state in UNAVAILABLE or old.state in UNAVAILABLE:
+        if new is None or old is None or new.state in UNAVAILABLE or old.state == "unavailable":
             return
         if new.state == old.state:
             return                                       # attributes only: not a press
+        if old.state == "unknown" and (new.last_changed - old.last_changed).total_seconds() < FIRST_PRESS_QUIET_SECONDS:
+            self.rt.log("skipped", self.zone_id,
+                        f"{new.name or event.data['entity_id']} pressed — ignored: it had only just come back")
+            return
         action = (self.spec.get(event.data["entity_id"]) or {}).get(new.attributes.get("event_type"))
         self._cancel()                                   # a newer event replaces a pending one
         if action is None:

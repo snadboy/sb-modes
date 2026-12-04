@@ -856,6 +856,12 @@ hue/sat, effect, delay; device-setting rows for numbers/selects/switches), 4 add
   drop-out or buffering takes nothing back. Same day the Family Room add-on got the replacement
   streamer's Plex player (`media_player.plex_plex_for_android_tv_family_room_tv`, table v32): it
   had only the Cast player since the streamer swap of 2026-11-18, so nothing tracked.
+- **0.48.9 (buttons):** a button's first press after an HA restart counts. Matter event entities
+  are "unknown" after every restart, and `_pressed` ignored any change from "unknown", so each
+  button's first press was dropped (seen on the Office 2026-12-03 18:42 CST, beside SB Steward's
+  log of the same presses). Now a change from "unknown" is a press once the button has been
+  "unknown" for `FIRST_PRESS_QUIET_SECONDS` (120); sooner, it is logged "pressed — ignored: it had
+  only just come back". Changes to or from unavailable are still ignored; the 2 s settle stays.
 - Decided 2026-11-12: room timing stays **per mode** (cells may override); simple light-only
   mode-begins add-ons **migrate into the Mode starts column**; **`static` is dropped** (migrates to a
   Mode-starts-only preset); 0.46.1 ships **with phase 2** (one restart). Still open: add-ons using

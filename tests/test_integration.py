@@ -1382,6 +1382,20 @@ async def test_buttons_ignore_restores_and_collapse_bursts(hass, kitchen, lights
     assert _rt(hass).keeper.held("kitchen") is None
 
 
+async def test_button_first_press_after_a_restart_counts(hass, kitchen, lights, freezer) -> None:
+    await _buttons_setup(hass)
+    events = async_capture_events(hass, "sb_modes_activity")
+    hass.states.async_set(BIG, "unknown")                      # how a Matter button starts after a restart
+    await hass.async_block_till_done()
+    await _press(hass, freezer, BIG, "multi_press_1")          # straight away: a queued press replayed
+    assert _rt(hass).keeper.held("kitchen") is None
+    assert events[-1].data["message"].endswith("pressed — ignored: it had only just come back")
+    hass.states.async_set(BIG, "unknown")
+    await _tick(hass, freezer, minutes=3)
+    await _press(hass, freezer, BIG, "multi_press_1")          # the first real press since the restart
+    assert _rt(hass).keeper.held("kitchen")["hold"] == "timed"
+
+
 async def test_button_hold_beats_the_tv_and_release_returns_to_it(hass, kitchen, lights, freezer) -> None:
     await _buttons_setup(hass, overlay=True)
     await _press(hass, freezer, BIG, "multi_press_1")
