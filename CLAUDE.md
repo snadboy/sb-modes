@@ -866,3 +866,14 @@ hue/sat, effect, delay; device-setting rows for numbers/selects/switches), 4 add
   mode-begins add-ons **migrate into the Mode starts column**; **`static` is dropped** (migrates to a
   Mode-starts-only preset); 0.46.1 ships **with phase 2** (one restart). Still open: add-ons using
   lights outside the room (default: keep that freedom); lux lowest vs average (default: lowest).
+
+## The Office left SB Modes (table version 38, 2026-12-04)
+
+The Office is run by SB Steward (private prototype, `~/projects/git/sb-steward`) since
+2026-12-04 ~18:40 CST. Table version 38 = version 37 without the Office zone (its room rule and
+its add-ons: Side Window lamp auto-off, Lived-in evening, Lived-in replay, both hold buttons),
+saved with the action `sb_modes.save_config`; no code change, no restart. The Dining Room's
+"Away mode on" add-on still switches the Office lights off with the rest of the house. Do not
+put the Office back into the table while SB Steward has it live: two integrations would set the
+same lights. To go back: revert to table version 37 AND set the Office to watching in SB Steward
+(see that repo's CLAUDE.md).
