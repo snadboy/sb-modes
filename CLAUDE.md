@@ -897,3 +897,13 @@ without the Upstairs Bath zone (its room rule and its "Exhaust fan" add-on), sav
 fan. Do not put it back while SB Steward has it live. To go back: revert to table version 39 AND
 set the Upstairs Bath to watching in SB Steward. The exhaust add-on's code stays: the Basement
 Bath still uses it.
+
+## The Upstairs Hallway left SB Modes (table version 41, 2026-12-08)
+
+The Upstairs Hallway is run by SB Steward since 2026-12-08 17:32 CST. Table version 41 = version 40
+without the Upstairs Hallway zone (its room rule and its add-ons "Lived-in bedtime" and "When a
+device changes" for the hall closet), saved with `sb_modes.save_config`; no code change, no
+restart. The house-wide add-on "Away mode on" (zone dining_room) still names the hallway light
+among its lights: left in place. Do not put the zone back while SB Steward has it live. To go
+back: revert to table version 40 AND set the Upstairs Hallway to watching in SB Steward. With
+this the whole upstairs (Office, Bedroom, Upstairs Bath, Upstairs Hallway) is SB Steward's.
