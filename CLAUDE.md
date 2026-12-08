@@ -877,3 +877,14 @@ saved with the action `sb_modes.save_config`; no code change, no restart. The Di
 put the Office back into the table while SB Steward has it live: two integrations would set the
 same lights. To go back: revert to table version 37 AND set the Office to watching in SB Steward
 (see that repo's CLAUDE.md).
+
+## The Bedroom left SB Modes (table version 39, 2026-12-08)
+
+The Bedroom is run by SB Steward since 2026-12-08 07:52 CST. Table version 39 = version 38
+without the Bedroom zone (its room rule, the mode-start bedside levels, and its add-ons: Workday
+wake-up, Day-off wake-up, Lived-in bedtime, Lived-in replay), saved with `sb_modes.save_config`;
+no code change, no restart. "Away mode on" still switches the Bedroom lights off with the rest of
+the house. Do not put the Bedroom back while SB Steward has it live. To go back: revert to table
+version 38 (which has no Office, as it should) AND set the Bedroom to watching in SB Steward.
+SB Steward reads the mode and the list of day types from `select.sb_modes_mode` (attribute
+`day_types`): keep both.
