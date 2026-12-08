@@ -888,3 +888,12 @@ the house. Do not put the Bedroom back while SB Steward has it live. To go back:
 version 38 (which has no Office, as it should) AND set the Bedroom to watching in SB Steward.
 SB Steward reads the mode and the list of day types from `select.sb_modes_mode` (attribute
 `day_types`): keep both.
+
+## The Upstairs Bath left SB Modes (table version 40, 2026-12-08)
+
+The Upstairs Bath is run by SB Steward since 2026-12-08 14:58 CST. Table version 40 = version 39
+without the Upstairs Bath zone (its room rule and its "Exhaust fan" add-on), saved with
+`sb_modes.save_config`; no code change, no restart. Nothing else in the table names its light or
+fan. Do not put it back while SB Steward has it live. To go back: revert to table version 39 AND
+set the Upstairs Bath to watching in SB Steward. The exhaust add-on's code stays: the Basement
+Bath still uses it.
