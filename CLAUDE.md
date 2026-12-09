@@ -907,3 +907,20 @@ restart. The house-wide add-on "Away mode on" (zone dining_room) still names the
 among its lights: left in place. Do not put the zone back while SB Steward has it live. To go
 back: revert to table version 40 AND set the Upstairs Hallway to watching in SB Steward. With
 this the whole upstairs (Office, Bedroom, Upstairs Bath, Upstairs Hallway) is SB Steward's.
+
+## The Living Room left SB Modes (table version 42, 2026-12-08)
+
+The Living Room is run by SB Steward since 2026-12-08 22:08 CST. Table version 42 = version 41
+without the Living Room zone (its room rule and its add-ons "Lived-in evening", "Lived-in replay"
+(was disabled), "Turn on Christmas tree" and "Turn off Christmas tree"), saved with
+`sb_modes.save_config`; no code change, no restart. The house-wide add-on "Away mode on" (zone
+dining_room) still names the Living Room's lamps: left in place. Do not put the zone back while
+SB Steward has it live. To go back: revert to table version 41 AND set the Living Room to
+watching in SB Steward.
+
+**The Dining Room's chandelier now has a second hand on it.** At the user's request ("add Left On
+attached to Chandelier", their choice C on 2026-12-08) SB Steward's Living Room has
+`light.dining_room_chandelier` in its "Left on" routine: once the chandelier is on, SB Steward
+switches it off when the LIVING ROOM has been empty 15 minutes, whatever the Dining Room's
+sensors say. SB Modes' Dining Room zone is unchanged and still lights it and switches it off.
+If the chandelier goes off with someone in the Dining Room, look there first.
