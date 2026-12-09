@@ -971,3 +971,21 @@ version 44 AND set the three rooms to watching in SB Steward.
 **Remaining zones: kitchen, family_room** (the user left them out: "all except Kitchen and Family
 Room"). The Kitchen still carries the four house-wide add-ons. SB Modes still owns the modes, the
 schedule and the day types, which SB Steward reads from `select.sb_modes_mode`.
+
+## The Kitchen and the Family Room left SB Modes: no room is left (table version 46, 2026-12-09)
+
+SB Steward (0.6.0) runs these two since 15:25 CST; with them all thirteen rooms are SB Steward's.
+Table version 46 has ONE zone, `house` ("House"): hands off in every mode, carrying the four
+house-wide add-ons from the Kitchen (`thermostat-away`, `thermostat-home`, `away-on`, `away-off`:
+the vacation calendar → thermostat scripts, lights off across the house, Away mode on and off).
+SB Modes refuses a zone without an area ("list at least one area"), so `house` names the kitchen
+area; being hands off it neither sets nor tracks anything there. The Kitchen's `follow`,
+`lived-in` and (disabled) `lived-in-replay` add-ons, its `mode_starts` and `hand_max_minutes`, and
+the Family Room's `tv` overlay and two button add-ons went with the zones; SB Steward has
+routines for all but the replay. The orphaned `sensor.sb_modes_kitchen` and
+`sensor.sb_modes_family_room` were removed from the registry; `sensor.sb_modes_house` is new.
+To go back: revert to table version 45 AND set the two rooms to watching in SB Steward.
+
+**What SB Modes still does:** the modes, the schedule, the day types (SB Steward reads them from
+`select.sb_modes_mode`), and the `house` zone's four add-ons. Where those four should live is the
+user's open point 15 in their Routine notes; a zone with no area would need a change here.
