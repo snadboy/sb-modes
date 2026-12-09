@@ -284,13 +284,15 @@ class Runtime:
         self._cancel_grace()
         self._stop_behaviours()
         for f in [*self._followers.values(), *self._overlays.values(), *self._buttons.values(), *self._autooff.values(),
-                  *(a for lst in self._lights_addons.values() for a in lst)]:
+                  *(a for lst in self._lights_addons.values() for a in lst),
+                  *(a for lst in self._exhaust.values() for a in lst)]:
             f.stop()
         self._followers.clear()
         self._overlays.clear()
         self._buttons.clear()
         self._autooff.clear()
         self._lights_addons.clear()
+        self._exhaust.clear()                            # (left out until 0.48.10: a save left them running)
         self.keeper.stop()
 
     # ── the table ────────────────────────────────────────────────────────────

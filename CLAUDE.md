@@ -862,6 +862,14 @@ hue/sat, effect, delay; device-setting rows for numbers/selects/switches), 4 add
   log of the same presses). Now a change from "unknown" is a press once the button has been
   "unknown" for `FIRST_PRESS_QUIET_SECONDS` (120); sooner, it is logged "pressed — ignored: it had
   only just come back". Changes to or from unavailable are still ignored; the 2 s settle stays.
+- **0.48.10 (exhaust add-on):** a table save left the "Exhaust fan" add-ons of the table before
+  it running. `Runtime.stop()` (run when the entry reloads after a save) stopped every kind of
+  add-on except `_exhaust`, so each save added one more listener set, and a room taken out of the
+  table kept its fan add-on until the next HA restart. Seen 2026-12-08/09: the Upstairs Bath left
+  the table at 14:58 and "Exhaust fan: on 20 min → Upstairs Bath Exhaust Fan off" was still logged
+  at 19:55 and 22:02; the Basement Bath's add-on logged each line five times after four saves.
+  Fixed in `stop()`; test `test_exhaust_does_not_outlive_a_table_save`. The leftovers of a running
+  HA only go at a restart. BUILT 2026-12-09, not deployed yet (the deploy restarts HA: ask).
 - Decided 2026-11-12: room timing stays **per mode** (cells may override); simple light-only
   mode-begins add-ons **migrate into the Mode starts column**; **`static` is dropped** (migrates to a
   Mode-starts-only preset); 0.46.1 ships **with phase 2** (one restart). Still open: add-ons using

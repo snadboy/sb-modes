@@ -2317,6 +2317,26 @@ async def test_exhaust_on_when_occupied_off_after_empty_and_drying(hass, kitchen
     assert [c.data for c in fan["off"]] == [{"entity_id": FAN}]
 
 
+async def test_exhaust_does_not_outlive_a_table_save(hass, kitchen, lights, fan, freezer) -> None:
+    """0.48.10: a save left the add-on of the table before it running, so every save added one more,
+    and a room taken out of the table kept its fan add-on until the next restart."""
+    await _setup(hass)
+    await _save(hass, _exhaust())
+    await _save(hass, _exhaust())                        # saved again: one add-on, not two
+    hass.states.async_set(OCC, "on")
+    await hass.async_block_till_done()
+    assert [c.data for c in fan["on"]] == [{"entity_id": FAN}]
+    fan["on"].clear()
+    hass.states.async_set(OCC, "off")
+    await hass.async_block_till_done()
+    without = _exhaust()
+    without["zones"][0]["addons"] = []
+    await _save(hass, without)                           # the add-on taken out: nothing runs the fan
+    hass.states.async_set(OCC, "on")
+    await hass.async_block_till_done()
+    assert fan["on"] == []
+
+
 async def test_exhaust_humidity_turns_on_and_keeps_it_on(hass, kitchen, lights, fan, freezer) -> None:
     await _setup(hass)
     await _save(hass, _exhaust(max_on_minutes=0))
