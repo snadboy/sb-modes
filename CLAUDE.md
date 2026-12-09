@@ -918,9 +918,7 @@ dining_room) still names the Living Room's lamps: left in place. Do not put the 
 SB Steward has it live. To go back: revert to table version 41 AND set the Living Room to
 watching in SB Steward.
 
-**The Dining Room's chandelier now has a second hand on it.** At the user's request ("add Left On
-attached to Chandelier", their choice C on 2026-12-08) SB Steward's Living Room has
-`light.dining_room_chandelier` in its "Left on" routine: once the chandelier is on, SB Steward
-switches it off when the LIVING ROOM has been empty 15 minutes, whatever the Dining Room's
-sensors say. SB Modes' Dining Room zone is unchanged and still lights it and switches it off.
-If the chandelier goes off with someone in the Dining Room, look there first.
+For three minutes that evening (22:08 to 22:11) SB Steward's Living Room also named the Dining
+Room's chandelier in its "Left on" routine, at the user's request; it was taken out again when
+they saw the chandelier is the Dining Room's. SB Steward never switched it. The chandelier is
+SB Modes' alone, as before.
