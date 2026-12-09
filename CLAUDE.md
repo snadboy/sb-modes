@@ -869,7 +869,7 @@ hue/sat, effect, delay; device-setting rows for numbers/selects/switches), 4 add
   the table at 14:58 and "Exhaust fan: on 20 min → Upstairs Bath Exhaust Fan off" was still logged
   at 19:55 and 22:02; the Basement Bath's add-on logged each line five times after four saves.
   Fixed in `stop()`; test `test_exhaust_does_not_outlive_a_table_save`. The leftovers of a running
-  HA only go at a restart. BUILT 2026-12-09, not deployed yet (the deploy restarts HA: ask).
+  HA only go at a restart. Deployed 2026-12-09 09:42 CST (the user said yes to the restart).
 - Decided 2026-11-12: room timing stays **per mode** (cells may override); simple light-only
   mode-begins add-ons **migrate into the Mode starts column**; **`static` is dropped** (migrates to a
   Mode-starts-only preset); 0.46.1 ships **with phase 2** (one restart). Still open: add-ons using
@@ -959,8 +959,15 @@ Back Stairs (zone id `basement_stairs`) since 2026-12-09 09:28 CST. Table versio
 without those two zones (neither had add-ons), saved with `sb_modes.save_config`; no restart. To
 go back: revert to table version 43 AND set both rooms to watching in SB Steward.
 
-Still to follow on the user's same word, waiting for an HA restart (it loads 0.48.10, which stops
-the leftover exhaust add-ons, and SB Steward 0.5.0): basement_bath, garden, tsr. Do not put a zone
-back while SB Steward has it live.
+Do not put a zone back while SB Steward has it live.
 
-Remaining zones: kitchen, family_room, basement_bath, garden, tsr.
+## The Basement Bath, the Garden and the TSR left SB Modes (table version 45, 2026-12-09)
+
+After the HA restart of 09:42 CST (0.48.10 and SB Steward 0.5.0), SB Steward runs these three
+since 09:52 CST. Table version 45 = version 44 without the zones basement_bath (with its "Exhaust
+fan" add-on), garden (with its four sunset / sunrise add-ons) and tsr. To go back: revert to table
+version 44 AND set the three rooms to watching in SB Steward.
+
+**Remaining zones: kitchen, family_room** (the user left them out: "all except Kitchen and Family
+Room"). The Kitchen still carries the four house-wide add-ons. SB Modes still owns the modes, the
+schedule and the day types, which SB Steward reads from `select.sb_modes_mode`.
