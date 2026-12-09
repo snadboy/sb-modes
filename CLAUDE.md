@@ -949,4 +949,18 @@ switches them off at a vacation's start. **When the Kitchen moves, these four ne
 first** (another remaining zone, or SB Steward once it has house-wide routines: point 15 in the
 user's Routine notes).
 
-Remaining zones: kitchen, family_room, laundry_room, basement_bath, garden, basement_stairs, tsr.
+Remaining zones after version 43: kitchen, family_room, laundry_room, basement_bath, garden,
+basement_stairs, tsr.
+
+## The Laundry Room and the Back Stairs left SB Modes (table version 44, 2026-12-09)
+
+The user: "let's do all except Kitchen and Family Room". SB Steward runs the Laundry Room and the
+Back Stairs (zone id `basement_stairs`) since 2026-12-09 09:28 CST. Table version 44 = version 43
+without those two zones (neither had add-ons), saved with `sb_modes.save_config`; no restart. To
+go back: revert to table version 43 AND set both rooms to watching in SB Steward.
+
+Still to follow on the user's same word, waiting for an HA restart (it loads 0.48.10, which stops
+the leftover exhaust add-ons, and SB Steward 0.5.0): basement_bath, garden, tsr. Do not put a zone
+back while SB Steward has it live.
+
+Remaining zones: kitchen, family_room, basement_bath, garden, tsr.
