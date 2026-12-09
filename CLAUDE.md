@@ -922,3 +922,23 @@ For three minutes that evening (22:08 to 22:11) SB Steward's Living Room also na
 Room's chandelier in its "Left on" routine, at the user's request; it was taken out again when
 they saw the chandelier is the Dining Room's. SB Steward never switched it. The chandelier is
 SB Modes' alone, as before.
+
+## The Dining Room left SB Modes (table version 43, 2026-12-08)
+
+The Dining Room is run by SB Steward since 2026-12-08 23:01 CST (the user: "move both Dining and
+Living Room to Steward"). Table version 43 = version 42 without the Dining Room zone (its room
+rule and its add-ons "Lived-in evening" and "Lived-in replay" (was disabled)), saved with
+`sb_modes.save_config`; no code change, no restart. Do not put the zone back while SB Steward has
+it live. To go back: revert to table version 42 AND set the Dining Room to watching in SB Steward.
+
+**The four house-wide add-ons moved to the Kitchen zone in the same save**: "Thermostat — away",
+"Thermostat — coming home", "Away mode on", "Away mode off" (calendar `#vac` edges on
+`calendar.anderson`). They sat under the Dining Room only as a place to live; SB Steward cannot
+do them (no calendar trigger, no script action). Their zone is just their label in the log and
+the variables handed to a script (the thermostat scripts use none). "Away mode on" still names
+lights of rooms SB Steward now runs (hallway, Living Room, Dining Room): left in place, it only
+switches them off at a vacation's start. **When the Kitchen moves, these four need a new home
+first** (another remaining zone, or SB Steward once it has house-wide routines: point 15 in the
+user's Routine notes).
+
+Remaining zones: kitchen, family_room, laundry_room, basement_bath, garden, basement_stairs, tsr.
